@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Muhammad Amjad Karara">
+  <meta name="description" content="A friendly, practical journey through Python, GIS, and ArcPy.">
+  <title>What You Should Know About Python - from zero to the Hero</title>
+  <style>
+    :root {
+      --ink: #17233b;
+      --muted: #52627a;
+      --paper: #fffdf8;
+      --blue: #2878c8;
+      --blue-dark: #15569a;
+      --yellow: #ffcf44;
+      --coral: #ff795f;
+      --mint: #65cfad;
+      --lavender: #9c8bff;
+      --line: #dce5ef;
+      --soft-blue: #edf6ff;
+      --soft-yellow: #fff7db;
+      --soft-green: #e9f8f1;
+      --soft-pink: #fff0ec;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #eaf0f6;
+      color: var(--ink);
+      font: 16px/1.68 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--blue-dark); }
+    .book {
+      width: min(100%, 980px);
+      margin: 28px auto;
+      padding: 42px 62px 70px;
+      background: var(--paper);
+      box-shadow: 0 16px 54px rgba(27, 47, 76, .13);
+    }
+    .cover {
+      min-height: 920px;
+      margin: -42px -62px 52px;
+      padding: 56px 66px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 13%, rgba(255,255,255,.14) 0 1.5px, transparent 2.5px) 0 0/32px 32px,
+        linear-gradient(145deg, #102d54 0%, #185d9f 56%, #4f54a7 100%);
+      border-bottom: 12px solid var(--yellow);
+    }
+    .cover-top, .cover-main, .cover-credit { position: relative; z-index: 1; }
+    .cover-kicker {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 99px;
+      color: #f9e9a7;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: .78rem;
+    }
+    .cover h1 {
+      max-width: 720px;
+      margin: 22px 0 8px;
+      font-size: clamp(2.5rem, 7vw, 5.4rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      color: #fff;
+    }
+    .cover h1 span { color: var(--yellow); }
+    .cover-subtitle {
+      max-width: 630px;
+      margin: 22px 0 0;
+      font-size: 1.4rem;
+      color: #e4efff;
+      font-weight: 600;
+    }
+    .cover-credit {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+    .cover-credit small {
+      display: block;
+      margin-top: 8px;
+      color: #d9e8ff;
+      font-size: .85rem;
+      font-weight: 500;
+    }
+    .cover-logo {
+      display: grid;
+      place-items: center;
+      width: min(340px, 76vw);
+      aspect-ratio: 1;
+      margin: 12px auto;
+      padding: 18px;
+      border: 7px solid rgba(255, 207, 68, .92);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .97);
+      box-shadow: 0 18px 38px rgba(7, 23, 45, .28);
+    }
+    .cover-logo img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .discarded-art { display: none; }
+    .front-note {
+      padding: 18px 22px;
+      border-left: 6px solid var(--yellow);
+      border-radius: 0 14px 14px 0;
+      background: var(--soft-yellow);
+    }
+    .front-note p:last-child { margin-bottom: 0; }
+    h2, h3, h4 {
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    h2 {
+      margin: 0 0 18px;
+      color: var(--blue-dark);
+      font-size: 2rem;
+    }
+    h3 {
+      margin: 28px 0 10px;
+      color: #243f66;
+      font-size: 1.35rem;
+    }
+    h4 { margin: 18px 0 6px; color: #30425d; }
+    p { margin: 0 0 14px; }
+    ul, ol { padding-left: 1.35rem; }
+    li { margin: 4px 0; }
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--coral);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .chapter {
+      padding-top: 10px;
+      margin-top: 44px;
+      border-top: 3px solid var(--line);
+      page-break-before: always;
+      break-before: page;
+    }
+    .chapter:first-of-type { page-break-before: auto; break-before: auto; }
+    .chapter-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .session-number {
+      flex: 0 0 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px 16px 16px 4px;
+      background: var(--yellow);
+      color: #493814;
+      font-size: 1.05rem;
+      font-weight: 900;
+      transform: rotate(-3deg);
+    }
+    .chapter-title h2 { margin: 0; }
+    .chapter-title p { margin: 5px 0 0; color: var(--muted); }
+    .toc {
+      columns: 2;
+      column-gap: 42px;
+      padding: 20px 24px;
+      background: var(--soft-blue);
+      border-radius: 18px;
+    }
+    .toc a {
+      display: block;
+      break-inside: avoid;
+      margin: 6px 0;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .toc a:hover { text-decoration: underline; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .card {
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 5px 0 rgba(35, 83, 130, .06);
+    }
+    .card h3, .card h4 { margin-top: 0; }
+    .card.blue { background: var(--soft-blue); border-color: #c9e2f8; }
+    .card.yellow { background: var(--soft-yellow); border-color: #f2df9e; }
+    .card.green { background: var(--soft-green); border-color: #bce7d4; }
+    .card.pink { background: var(--soft-pink); border-color: #f5cfc4; }
+    .callout {
+      margin: 18px 0;
+      padding: 15px 19px;
+      border: 1px solid #cfe4f8;
+      border-left: 6px solid var(--blue);
+      border-radius: 0 14px 14px 0;
+      background: var(--soft-blue);
+    }
+    .callout.tip { border-color: #b9e8d4; border-left-color: #24a879; background: var(--soft-green); }
+    .callout.warn { border-color: #f0d98f; border-left-color: #e2a900; background: var(--soft-yellow); }
+    .callout.play { border-color: #f4cfc5; border-left-color: var(--coral); background: var(--soft-pink); }
+    .callout strong { color: #193d66; }
+    .tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: #e8e3ff;
+      color: #4b3b9b;
+      font-size: .78rem;
+      font-weight: 800;
+      vertical-align: 2px;
+    }
+    code {
+      padding: .08em .32em;
+      border-radius: 5px;
+      background: #edf1f6;
+      color: #9a3550;
+      font: .93em Consolas, "Courier New", monospace;
+    }
+    pre {
+      margin: 13px 0 18px;
+      padding: 17px 19px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      border-radius: 14px;
+      background: #17243a;
+      color: #e9f1fb;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+      font: .9rem/1.58 Consolas, "Courier New", monospace;
+      tab-size: 4;
+    }
+    pre code { padding: 0; color: inherit; background: transparent; }
+    .diagram {
+      margin: 18px 0;
+      padding: 18px;
+      border: 2px dashed #bbd5ed;
+      border-radius: 18px;
+      background: #f7fbff;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .flow span {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff;
+      border: 2px solid #bfdbf2;
+    }
+    .flow b { color: var(--coral); font-size: 1.3rem; }
+    .doodle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 17px;
+      min-height: 120px;
+      color: var(--blue-dark);
+      font-weight: 800;
+    }
+    .doodle {
+      width: 72px;
+      height: 95px;
+      flex: 0 0 auto;
+    }
+    .exercise {
+      margin: 18px 0;
+      padding: 17px 20px;
+      border: 2px dashed #efa99b;
+      border-radius: 18px;
+      background: #fff7f4;
+    }
+    .exercise h3 { margin-top: 0; color: #b14c3a; }
+    .answer {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--soft-green);
+    }
+    .answer summary { cursor: pointer; font-weight: 800; color: #196b50; }
+    .answer pre { margin-bottom: 0; }
+    table {
+      width: 100%;
+      margin: 15px 0;
+      border-collapse: collapse;
+      font-size: .94rem;
+    }
+    th, td {
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #eaf3fb; color: #1d4e7a; }
+    .small { font-size: .9rem; color: var(--muted); }
+    .page-footer {
+      margin-top: 46px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .sources li { overflow-wrap: anywhere; }
+    .end-card {
+      margin: 50px 0 0;
+      padding: 28px;
+      border-radius: 22px;
+      color: white;
+      background: linear-gradient(130deg, #165b9b, #5c55a5);
+      text-align: center;
+    }
+    .end-card h2 { color: white; }
+    .end-card p { margin-bottom: 0; color: #e9f2ff; }
+    @media (max-width: 700px) {
+      .book { margin: 0; padding: 28px 22px 48px; }
+      .cover { min-height: 900px; margin: -28px -22px 36px; padding: 38px 26px; }
+      .cover h1 { font-size: 3rem; }
+      .cover-doodle { display: none; }
+      .card-grid { grid-template-columns: 1fr; }
+      .toc { columns: 1; }
+      .chapter-title { gap: 10px; }
+      .session-number { flex-basis: 46px; height: 46px; }
+    }
+    @page { size: A4; margin: 17mm 16mm 18mm; }
+    @media print {
+      body { background: white; font-size: 10.5pt; }
+      .book { width: auto; margin: 0; padding: 0; box-shadow: none; }
+      .cover {
+        min-height: 260mm;
+        margin: -17mm -16mm 0;
+        padding: 20mm 18mm;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .chapter { margin-top: 22px; }
+      .card, .callout, .exercise, pre, table, .diagram { break-inside: avoid; }
+      h2, h3, h4 { break-after: avoid; }
+      a { color: inherit; text-decoration: none; }
+      pre, .card, .callout, .diagram, .exercise, th, .end-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page-footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="book">
+  <section class="cover" id="cover">
+    <div class="cover-top">
+      <span class="cover-kicker">A friendly Python + GIS learning book</span>
+      <h1>What You Should Know About Python <span>- from zero to the Hero</span></h1>
+      <p class="cover-subtitle">Small steps. Real examples. Maps, data, and a little bit of fun.</p>
+    </div>
+    <svg class="discarded-art" viewBox="0 0 520 310" role="img" aria-label="Decorative cover illustration">
+      <defs>
+        <linearGradient id="pythonBlue" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#59b6ed"/><stop offset="1" stop-color="#2474b9"/>
+        </linearGradient>
+        <linearGradient id="pythonYellow" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#ffe36e"/><stop offset="1" stop-color="#eeb42d"/>
+        </linearGradient>
+      </defs>
+      <path d="M92 235 C120 235 119 144 182 144 L282 144 C334 144 326 236 383 236 L468 236 C521 236 510 112 438 112 L372 112 C322 112 322 65 375 65 L464 65"
+        fill="none" stroke="#1b2743" stroke-width="76" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+      <path d="M92 225 C120 225 119 134 182 134 L282 134 C334 134 326 226 383 226 L468 226 C521 226 510 102 438 102 L372 102 C322 102 322 55 375 55 L464 55"
+        fill="none" stroke="url(#brickBlue)" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M92 225 C120 225 119 134 182 134 L282 134 C334 134 326 226 383 226 L468 226 C521 226 510 102 438 102 L372 102 C322 102 322 55 375 55"
+        fill="none" stroke="#ffcf44" stroke-width="22" stroke-dasharray="2 32" stroke-linecap="round" opacity=".95"/>
+      <rect x="442" y="12" width="116" height="89" rx="26" fill="url(#brickGold)" stroke="#d48b12" stroke-width="5"/>
+      <circle cx="469" cy="12" r="13" fill="#ffe991" stroke="#d48b12" stroke-width="4"/>
+      <circle cx="499" cy="12" r="13" fill="#ffe991" stroke="#d48b12" stroke-width="4"/>
+      <circle cx="529" cy="12" r="13" fill="#ffe991" stroke="#d48b12" stroke-width="4"/>
+      <circle cx="484" cy="53" r="7" fill="#1d3152"/>
+      <circle cx="522" cy="53" r="7" fill="#1d3152"/>
+      <path d="M487 76 Q503 88 519 76" fill="none" stroke="#1d3152" stroke-width="4" stroke-linecap="round"/>
+      <rect x="35" y="270" width="105" height="45" rx="9" fill="#ff795f" stroke="#d85a45" stroke-width="4"/>
+      <circle cx="61" cy="270" r="10" fill="#ffad98" stroke="#d85a45" stroke-width="3"/>
+      <circle cx="91" cy="270" r="10" fill="#ffad98" stroke="#d85a45" stroke-width="3"/>
+      <circle cx="121" cy="270" r="10" fill="#ffad98" stroke="#d85a45" stroke-width="3"/>
+    </svg>
+    <svg class="discarded-art" viewBox="0 0 520 310" role="img" aria-label="Two interlocking blue and yellow Python snakes">
+      <defs>
+        <linearGradient id="pythonBlueNew" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#59b6ed"/><stop offset="1" stop-color="#2474b9"/>
+        </linearGradient>
+        <linearGradient id="pythonYellowNew" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stop-color="#ffe36e"/><stop offset="1" stop-color="#eeb42d"/>
+        </linearGradient>
+      </defs>
+      <path d="M280 133 C280 92 250 68 209 68 H139 C102 68 83 92 83 126 V143 H194 C218 143 231 157 231 178 C231 199 214 213 191 213 H139 C101 213 83 237 83 270 V279 H220 C256 279 280 256 280 222 V196 C280 175 294 160 315 160 H372 C402 160 421 139 421 110 V91 H321 C298 91 280 108 280 133 Z"
+        fill="url(#pythonBlueNew)" stroke="#d9efff" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M240 177 C240 218 270 242 311 242 H381 C418 242 437 218 437 184 V167 H326 C302 167 289 153 289 132 C289 111 306 97 329 97 H381 C419 97 437 73 437 40 V31 H300 C264 31 240 54 240 88 V114 C240 135 226 150 205 150 H148 C118 150 99 171 99 200 V219 H199 C222 219 240 202 240 177 Z"
+        fill="url(#pythonYellowNew)" stroke="#fff3c1" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="115" cy="99" r="7" fill="#17233b"/>
+      <circle cx="402" cy="211" r="7" fill="#17233b"/>
+      <path d="M84 136 H66 M436 174 H454" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M95 285 Q260 302 425 285" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>
+    </svg>
+    <div class="cover-logo">
+      <img src="python-logo.png" alt="The Python logo: two interlocking blue and yellow snakes">
+    </div>
+    <div class="cover-credit">by/ Muhammad Amjad Karara
+      <small>Python foundations, GIS thinking, and ArcPy workflows</small>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="eyebrow">A note before we begin</p>
+    <h2>About the author</h2>
+    <p><strong>Muhammad Amjad Karara</strong> is a GIS and technology professional, instructor, and Technical Business Analyst. His work brings together spatial data, databases, automation, and the practical needs of business teams. He has more than five years of experience across GIS, data, and enterprise technology.</p>
+    <p>He holds a Bachelor's degree in Surveying, Cartography, and Geographic Information Systems from Mansoura University. His work has included ArcGIS, Oracle Spatial, utility networks, data quality, Python and ArcPy automation, and training learners in Python, SQL, and GIS.</p>
+    <p>This book follows the same practical idea used in his classes: learn one small Python skill, try it on useful data, then connect it to a real GIS task. The examples use familiar things such as roads, hospitals, land use, and map layers.</p>
+    <div class="front-note">
+      <strong>A word from Muhammad:</strong>
+      <p>You do not need to be a computer expert to start. Be curious, type the examples yourself, make mistakes, and learn how to fix them. Every confident programmer was once a beginner.</p>
+    </div>
+  </section>
+
+  <section id="python-story" class="chapter">
+    <p class="eyebrow">The story behind the tool</p>
+    <h2>Python: the person, the name, and the ecosystem</h2>
+    <p>Python was created by <strong>Guido van Rossum</strong>, a Dutch programmer. He began working on it in the late 1980s at CWI in the Netherlands. Python was first released publicly in 1991. Guido wanted a language that was readable, useful, and enjoyable to work with.</p>
+    <p>The name does not come from the snake. It was inspired by the British comedy show <em>Monty Python's Flying Circus</em>. The snake became a familiar symbol later because it makes a memorable picture.</p>
+    <div class="diagram">
+      <div class="flow">
+        <span>Guido's idea<br><small>readable code</small></span><b>→</b>
+        <span>Python language<br><small>rules + interpreter</small></span><b>→</b>
+        <span>Libraries<br><small>ready-made tools</small></span><b>→</b>
+        <span>Projects<br><small>maps, apps, data</small></span>
+      </div>
+    </div>
+    <h3>What is the Python ecosystem?</h3>
+    <p>A programming language is the core. The <em>ecosystem</em> is everything people build around it: interpreters, editors, packages, learning tools, communities, and services that help Python run in different places.</p>
+    <div class="card-grid">
+      <article class="card blue"><h3>Core language</h3><p>Python syntax, built-in types, and the Python interpreter.</p></article>
+      <article class="card yellow"><h3>Packages</h3><p>Libraries such as NumPy, pandas, Matplotlib, and ArcPy provide specialized tools.</p></article>
+      <article class="card green"><h3>Places to code</h3><p>VS Code, PyCharm, Jupyter notebooks, ArcGIS Pro's Python window, and more.</p></article>
+      <article class="card pink"><h3>Things we build</h3><p>Data analysis, GIS automation, web services, scripts, reports, and AI tools.</p></article>
+    </div>
+    <div class="callout tip"><strong>Remember:</strong> Python is not ArcGIS, and ArcPy is not the whole Python language. ArcPy is a library that lets Python work with ArcGIS tools and data.</div>
+    <p class="small">Fact source: <a href="https://docs.python.org/3/faq/general.html">Python.org - General Python FAQ</a> and <a href="https://www.python.org/doc/essays/blurb/">The Python Tutorial / history notes</a>.</p>
+  </section>
+
+  <section class="chapter" id="contents">
+    <p class="eyebrow">Your route through the book</p>
+    <h2>Contents</h2>
+    <nav class="toc" aria-label="Table of contents">
+      <a href="#session-1">Session 1 - Meet Python</a>
+      <a href="#session-2">Session 2 - Values and variables</a>
+      <a href="#session-3">Session 3 - Lists</a>
+      <a href="#session-4">Session 4 - Tuples, sets, and dictionaries</a>
+      <a href="#session-5">Session 5 - GIS data structures</a>
+      <a href="#session-6">Session 6 - Loops</a>
+      <a href="#session-7">Session 7 - Decisions</a>
+      <a href="#session-8">Session 8 - Functions</a>
+      <a href="#session-9">Session 9 - OOP foundations</a>
+      <a href="#session-10">Session 10 - OOP in GIS</a>
+      <a href="#session-11">Session 11 - Meet ArcPy</a>
+      <a href="#session-12">Session 12 - ArcPy tools and workspaces</a>
+      <a href="#session-13">Session 13 - SearchCursor</a>
+      <a href="#session-14">Session 14 - UpdateCursor</a>
+      <a href="#session-15">Session 15 - InsertCursor</a>
+      <a href="#session-16">Session 16 - A GIS automation project</a>
+      <a href="#session-17">Session 17 - Read, check, and export</a>
+      <a href="#reference">Quick reference and next steps</a>
+    </nav>
+    <h3>How to use this book</h3>
+    <ul>
+      <li>Type each example. Reading code is useful; running it teaches you more.</li>
+      <li>Change one value and predict the result before you run the program.</li>
+      <li>When a code example says <code>YOUR_PATH</code>, replace it with a real path on your computer.</li>
+      <li>Sessions 1-10 use standard Python. Sessions 11-17 use ArcPy and need a working ArcGIS Pro Python environment.</li>
+      <li>ArcPy tools can create or change data. Test on a copy of your data first.</li>
+    </ul>
+  </section>
+
+  <section class="chapter" id="session-1">
+    <div class="chapter-title"><span class="session-number">01</span><div><p class="eyebrow">Part 1 - Python foundations</p><h2>Getting started with Python</h2><p>From software user to automator</p></div></div>
+    <p>Imagine repeating the same steps on 50,000 records: open a file, select rows, calculate values, filter, and export. A person can do it, but a short program can repeat the work consistently.</p>
+    <div class="diagram"><div class="flow"><span>Write instructions</span><b>→</b><span>Python interpreter reads them</span><b>→</b><span>Computer performs them</span></div></div>
+    <h3>Where can Python run?</h3>
+    <p>Python code runs through a Python interpreter. You can write it in a code editor, a notebook, a terminal, or a program that includes Python. An IDE (Integrated Development Environment) usually combines an editor with features such as running code, debugging, and navigating files. VS Code and PyCharm are popular examples. Jupyter notebooks are useful for trying small pieces and mixing code with notes.</p>
+    <h3>Your first instruction: <code>print()</code></h3>
+    <pre><code>print("Hello, Python!")
+print("My first GIS script")
+print(25)
+print(100 + 50)</code></pre>
+    <p>Text is written inside quotation marks. Numbers and calculations can be written without quotation marks. Python evaluates <code>100 + 50</code>; it does not treat it as a sentence.</p>
+    <pre><code>print(10 + 5)       # 15
+print("10 + 5")     # 10 + 5</code></pre>
+    <h3>Comments and syntax</h3>
+    <p>A comment starts with <code>#</code>. Python ignores it, so it is a good place to explain why a line exists.</p>
+    <pre><code># Print a short project report
+print("Project: City GIS Inventory")
+print("Layers: Roads, Hospitals, Land Use")</code></pre>
+    <div class="callout warn"><strong>Syntax matters.</strong> Python needs matching parentheses and quotation marks. Indentation also matters in blocks such as loops and conditions. Read the error message and check the line it points to.</div>
+    <div class="exercise"><h3>Try it: a tiny project report</h3><p>Print your name, city, GIS topic, and one goal for learning Python. Add one comment. Then make one intentional typo and notice the error message.</p></div>
+  </section>
+
+  <section class="chapter" id="session-2">
+    <div class="chapter-title"><span class="session-number">02</span><div><p class="eyebrow">Part 1 - Python foundations</p><h2>Values, variables, and operators</h2><p>Give information a useful name</p></div></div>
+    <p>A <strong>value</strong> is a piece of information. A <strong>variable</strong> is a name that points to a value. The equals sign <code>=</code> assigns a value; it does not ask a question.</p>
+    <pre><code>project_name = "City GIS Inventory"
+road_count = 125
+average_length_km = 4.8
+is_checked = True
+
+print(project_name)
+print("Roads:", road_count)
+print("Average length:", average_length_km)</code></pre>
+    <h3>Names that are easy to read</h3>
+    <ul>
+      <li>Use letters, numbers, and underscores; do not start a name with a number.</li>
+      <li>Names are case-sensitive: <code>road_count</code> and <code>Road_Count</code> differ.</li>
+      <li>Do not use Python keywords such as <code>if</code>, <code>for</code>, or <code>class</code>.</li>
+      <li>Use descriptive names such as <code>hospital_count</code>, not <code>x</code>.</li>
+      <li>Common style is <code>snake_case</code> for variables and functions.</li>
+    </ul>
+    <h3>Useful data types and operators</h3>
+    <table><thead><tr><th>Type</th><th>Example</th><th>Use</th></tr></thead><tbody>
+      <tr><td><code>str</code></td><td><code>"Cairo"</code></td><td>Text</td></tr>
+      <tr><td><code>int</code></td><td><code>12</code></td><td>Whole numbers</td></tr>
+      <tr><td><code>float</code></td><td><code>12.5</code></td><td>Decimal numbers</td></tr>
+      <tr><td><code>bool</code></td><td><code>True</code></td><td>True/False values</td></tr>
+      <tr><td><code>None</code></td><td><code>None</code></td><td>No value has been set</td></tr>
+    </tbody></table>
+    <pre><code>length_m = 2500
+length_km = length_m / 1000
+print(length_km)           # 2.5
+
+print(10 == 10)            # True: compare values
+print(10 != 5)             # True: not equal
+print(10 >= 5)             # True: greater than or equal
+print(10 > 5 and 3 < 8)    # True: both tests are true</code></pre>
+    <div class="callout"><strong>Do not mix up</strong> <code>=</code> (assign) with <code>==</code> (compare). Example: <code>status = "Open"</code> stores a value; <code>status == "Open"</code> checks it.</div>
+    <h3>Convert input when you need a number</h3>
+    <p><code>input()</code> returns text. Convert it with <code>int()</code> or <code>float()</code> before doing number calculations.</p>
+    <pre><code>road_count = int(input("How many roads? "))
+average_km = float(input("Average road length in km? "))
+print("Estimated total:", road_count * average_km, "km")</code></pre>
+    <div class="exercise"><h3>Try it: a student profile</h3><p>Create variables for a student's name, age, course hours, and whether the student has completed the course. Print a neat summary. Check each value with <code>type()</code>.</p></div>
+  </section>
+
+  <section class="chapter" id="session-3">
+    <div class="chapter-title"><span class="session-number">03</span><div><p class="eyebrow">Part 1 - Python foundations</p><h2>Lists: an ordered toolbox</h2><p>Keep many values under one name</p></div></div>
+    <p>A list is ordered and changeable. It can hold text, numbers, or other objects. Positions (indexes) start at zero.</p>
+    <pre><code>cities = ["Cairo", "Mansoura", "Alexandria"]
+print(cities[0])       # Cairo
+print(cities[-1])      # Alexandria
+
+cities[1] = "Tanta"
+cities.append("Aswan")
+cities.insert(1, "Giza")
+print(cities)</code></pre>
+    <h3>Common list tools</h3>
+    <pre><code>roads = ["Ring Road", "Airport Road", "Corniche"]
+roads.extend(["Market Road", "Canal Road"])
+roads.remove("Airport Road")       # remove by value
+last_road = roads.pop()            # remove and return last item
+position = roads.index("Corniche")
+how_many = roads.count("Ring Road")
+
+roads.sort()                       # sort in place
+roads.reverse()                    # reverse in place
+road_copy = roads.copy()
+roads.clear()</code></pre>
+    <div class="callout tip"><strong>Index reminder:</strong> for a list with three items, valid positive indexes are 0, 1, and 2. Use <code>len(cities)</code> to find the number of items.</div>
+    <h3>Slicing a list</h3>
+    <pre><code>numbers = [10, 20, 30, 40, 50]
+print(numbers[1:4])    # [20, 30, 40]
+print(numbers[:2])     # [10, 20]
+print(numbers[::2])    # [10, 30, 50]</code></pre>
+    <p>The stop position is not included. A slice makes a new list; it does not include the item at the stop index.</p>
+    <div class="exercise"><h3>Try it: a layer checklist</h3><p>Make a list of GIS layer names. Add one, remove one, print the first and last layer, and print how many layers remain. What happens if you try to read an index that is too large?</p></div>
+  </section>
+
+  <section class="chapter" id="session-4">
+    <div class="chapter-title"><span class="session-number">04</span><div><p class="eyebrow">Part 1 - Python foundations</p><h2>Tuples, sets, and dictionaries</h2><p>Choose the right container for the job</p></div></div>
+    <div class="card-grid">
+      <article class="card blue"><h3>Tuple</h3><p>Ordered and not changeable. Useful for a fixed pair such as coordinates.</p></article>
+      <article class="card yellow"><h3>Set</h3><p>Unordered collection of unique values. Useful for removing duplicates.</p></article>
+      <article class="card green"><h3>Dictionary</h3><p>Key-value pairs. Useful for describing one feature or project.</p></article>
+      <article class="card pink"><h3>List</h3><p>Ordered and changeable. Useful for a sequence you need to edit.</p></article>
+    </div>
+    <h3>Tuples: fixed groups</h3>
+    <pre><code>map_point = (30.10, 31.20)
+longitude, latitude = map_point
+print(longitude, latitude)
+
+one_value_tuple = ("Roads",)   # comma makes it a tuple
+print(map_point[0])</code></pre>
+    <p>Tuples are immutable: you cannot replace an item after creation. You can make a new tuple by joining tuples.</p>
+    <h3>Sets: unique values and comparisons</h3>
+    <pre><code>skills = {"Python", "SQL", "GIS", "Python"}
+print(skills)                         # Python appears once
+skills.add("ArcPy")
+skills.discard("Unknown skill")       # safe if absent
+
+required = {"Python", "GIS"}
+available = {"Python", "SQL", "GIS"}
+print(required & available)           # intersection
+print(available - required)           # difference
+print(required <= available)          # subset?</code></pre>
+    <p>Sets have no dependable position order. Do not use an index to retrieve a set item.</p>
+    <h3>Dictionaries: describe things with keys</h3>
+    <pre><code>road = {
+    "name": "Main Road",
+    "length_km": 12.5,
+    "status": "Open"
+}
+
+print(road["name"])
+print(road.get("speed_limit", "Not recorded"))
+road["status"] = "Under Maintenance"
+road["lanes"] = 2
+road.update({"surface": "Asphalt", "owner": "City"})
+
+for key, value in road.items():
+    print(key, "=", value)</code></pre>
+    <p>Use <code>get()</code> when a key may not exist. Use <code>pop()</code> to remove a key and get its value. Use <code>keys()</code>, <code>values()</code>, and <code>items()</code> to inspect dictionary contents.</p>
+    <h3>Nested data and conversions</h3>
+    <pre><code>project = {
+    "name": "City GIS",
+    "coordinate_system": ("WGS 84", 4326),
+    "layers": ["Roads", "Hospitals", "Land Use"]
+}
+
+project["layers"].append("Schools")
+layer_names = list(project["layers"])
+unique_names = set(layer_names)
+name_to_type = dict(zip(["Roads", "Hospitals"], ["Line", "Point"]))</code></pre>
+    <div class="callout warn"><strong>Conversion can change information.</strong> A set removes duplicates and does not preserve sequence order. A dictionary needs unique keys; repeated keys replace earlier values.</div>
+    <div class="exercise"><h3>Try it: build a feature record</h3><p>Create a dictionary for a hospital. Include a name, coordinates tuple, emergency-service flag, and a set of services. Add that record to a list of hospitals.</p></div>
+  </section>
+
+  <section class="chapter" id="session-5">
+    <div class="chapter-title"><span class="session-number">05</span><div><p class="eyebrow">Part 2 - Python meets GIS</p><h2>GIS data structures in practice</h2><p>Represent a small map project before opening a GIS</p></div></div>
+    <p>A GIS project has layers. A layer has features. A feature has attributes and geometry. Python lists and dictionaries are a simple way to model these ideas before you work with real geodatabase data.</p>
+    <pre><code>roads = {
+    "name": "Roads",
+    "geometry_type": "Line",
+    "features": [
+        {"id": 1, "name": "Main Road", "length_km": 12.5, "status": "Open"},
+        {"id": 2, "name": "Airport Road", "length_km": 8.2, "status": "Open"},
+        {"id": 3, "name": "Industrial Road", "length_km": 5.7,
+         "status": "Under Maintenance"}
+    ]
+}
+
+hospitals = {
+    "name": "Hospitals",
+    "geometry_type": "Point",
+    "features": [
+        {"id": 101, "name": "Central Hospital",
+         "location": (30.10, 31.20),
+         "services": {"Emergency", "Surgery"}},
+        {"id": 102, "name": "City Hospital",
+         "location": (30.15, 31.25),
+         "services": {"Emergency", "Pediatrics"}}
+    ]
+}</code></pre>
+    <pre><code>gis_project = {
+    "project_name": "City GIS Inventory",
+    "study_area": "Zone A",
+    "coordinate_system": ("WGS 84", 4326),
+    "layers": [roads, hospitals]
+}
+
+print(gis_project["project_name"])
+print(gis_project["layers"][0]["features"][0]["name"])</code></pre>
+    <div class="callout tip"><strong>Coordinate reminder:</strong> a coordinate pair is not meaningful without a coordinate reference system and a clear axis order. Check whether a dataset uses longitude/latitude or projected X/Y coordinates.</div>
+    <h3>Clean duplicate names</h3>
+    <pre><code>layer_names = ["Roads", "Hospitals", "Roads", "Schools"]
+unique_names = sorted(set(layer_names))
+print(unique_names)</code></pre>
+    <div class="exercise"><h3>Try it: make your own mini GIS</h3><p>Create a project dictionary with three layers: roads, hospitals, and land use. Give each layer a geometry type and at least two features. Print the project name, the feature count for one layer, and all distinct layer names.</p></div>
+  </section>
+
+  <section class="chapter" id="session-6">
+    <div class="chapter-title"><span class="session-number">06</span><div><p class="eyebrow">Part 2 - Python meets GIS</p><h2>Loops: let Python repeat the work</h2><p>One instruction, many records</p></div></div>
+    <p>A <code>for</code> loop visits each item in a collection. The indented block runs once for each item.</p>
+    <pre><code>cities = ["Cairo", "Mansoura", "Alexandria"]
+for city in cities:
+    print("Checking:", city)</code></pre>
+    <h3>Use <code>range()</code> for a sequence of numbers</h3>
+    <pre><code>for number in range(1, 6):
+    print(number)       # 1, 2, 3, 4, 5
+
+for number in range(10, 0, -2):
+    print(number)       # 10, 8, 6, 4, 2</code></pre>
+    <p>The stop value is not included. The optional third value is the step.</p>
+    <h3>Use <code>enumerate()</code> when you need an index too</h3>
+    <pre><code>layer_names = ["Roads", "Hospitals", "Land Use"]
+for index, layer_name in enumerate(layer_names, start=1):
+    print(index, layer_name)</code></pre>
+    <h3>Loop through dictionaries and nested data</h3>
+    <pre><code>road = {"name": "Main Road", "status": "Open", "length_km": 12.5}
+for key, value in road.items():
+    print(key, ":", value)
+
+for feature in roads["features"]:
+    print(feature["name"], feature["length_km"])</code></pre>
+    <p>A nested loop is a loop inside another loop. Use it when you have groups containing items, such as projects containing layers. Keep the inner and outer names different so the code stays easy to read.</p>
+    <div class="callout"><strong>Loop checklist:</strong> What collection am I walking through? What does one item represent? What should happen for each item?</div>
+    <div class="exercise"><h3>Try it: layer report</h3><p>Loop through the feature records in the roads layer. Print each road name and status. Then calculate the total length with a running total.</p></div>
+    <details class="answer"><summary>One possible answer</summary><pre><code>total_km = 0
+for road in roads["features"]:
+    print(road["name"], "-", road["status"])
+    total_km += road["length_km"]
+print("Total:", total_km, "km")</code></pre></details>
+  </section>
+
+  <section class="chapter" id="session-7">
+    <div class="chapter-title"><span class="session-number">07</span><div><p class="eyebrow">Part 2 - Python meets GIS</p><h2>Make decisions with <code>if</code></h2><p>Filter, classify, and choose a safe action</p></div></div>
+    <p>Conditions let a program choose what to do. Python checks conditions from top to bottom. In an <code>if / elif / else</code> chain, only the first matching branch runs.</p>
+    <pre><code>road_status = "Open"
+
+if road_status == "Open":
+    print("The road is available.")
+elif road_status == "Under Maintenance":
+    print("Use a different route.")
+else:
+    print("Check the road information.")</code></pre>
+    <h3>Comparisons and logical operators</h3>
+    <table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><code>==</code>, <code>!=</code></td><td>Equal, not equal</td></tr>
+      <tr><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Compare values</td></tr>
+      <tr><td><code>and</code></td><td>Both conditions must be true</td></tr>
+      <tr><td><code>or</code></td><td>At least one condition must be true</td></tr>
+      <tr><td><code>not</code></td><td>Reverse a truth value</td></tr>
+      <tr><td><code>in</code>, <code>not in</code></td><td>Check membership</td></tr>
+    </tbody></table>
+    <pre><code>for road in roads["features"]:
+    if road["status"] == "Open" and road["length_km"] >= 8:
+        print("Long open road:", road["name"])</code></pre>
+    <p>Text comparison is case-sensitive. Normalize user text when appropriate with <code>.strip().lower()</code>.</p>
+    <pre><code>choice = input("Enter open, closed, or maintenance: ").strip().lower()
+if choice == "open":
+    print("Show open roads")
+elif choice == "closed":
+    print("Show closed roads")
+elif choice == "maintenance":
+    print("Show roads under maintenance")
+else:
+    print("That choice is not recognized.")</code></pre>
+    <h3>Combine decisions and loops</h3>
+    <pre><code>for hospital in hospitals["features"]:
+    if "Emergency" in hospital["services"]:
+        print(hospital["name"], "has emergency service")</code></pre>
+    <p>A <code>while</code> loop repeats while a condition is true. Use a clear exit condition so it cannot run forever. <code>break</code> exits the current loop; <code>continue</code> skips to the next item.</p>
+    <pre><code>attempts = 0
+while attempts < 3:
+    answer = input("Type GIS to continue: ").strip()
+    if answer.lower() == "gis":
+        print("Welcome!")
+        break
+    attempts += 1
+else:
+    print("No attempts left.")</code></pre>
+    <div class="callout warn"><strong>Safe input:</strong> if you convert user text with <code>int()</code> or <code>float()</code>, consider invalid input. In production code, use validation or handle <code>ValueError</code>.</div>
+    <div class="exercise"><h3>Try it: classify roads</h3><p>Print "short" for roads under 5 km, "medium" for roads from 5 km through 10 km, and "long" for roads over 10 km. Add a separate message if a road is not open.</p></div>
+  </section>
+
+  <section class="chapter" id="session-8">
+    <div class="chapter-title"><span class="session-number">08</span><div><p class="eyebrow">Part 3 - Reusable code</p><h2>Functions: build your own tools</h2><p>Name a task, give it data, and get a result</p></div></div>
+    <p>A function stores reusable instructions. Define it once with <code>def</code>, then call it whenever you need it. Parameters are the names in the definition; arguments are the values passed in a call.</p>
+    <pre><code>def kilometers_to_meters(kilometers):
+    return kilometers * 1000
+
+road_length_m = kilometers_to_meters(12.5)
+print(road_length_m)</code></pre>
+    <h3><code>print()</code> and <code>return</code> do different jobs</h3>
+    <p><code>print()</code> displays information. <code>return</code> sends a result back so other code can use it.</p>
+    <pre><code>def total_length(road_records):
+    total = 0
+    for road in road_records:
+        total += road["length_km"]
+    return total
+
+open_roads = [r for r in roads["features"] if r["status"] == "Open"]
+print("Open-road length:", total_length(open_roads), "km")</code></pre>
+    <h3>More than one parameter and default values</h3>
+    <pre><code>def describe_road(name, length_km, status="Unknown"):
+    return f"{name}: {length_km} km ({status})"
+
+print(describe_road("Main Road", 12.5, "Open"))
+print(describe_road(name="Canal Road", length_km=4.2))</code></pre>
+    <p>Use keyword arguments when they make a call clearer. Put required parameters before parameters with defaults.</p>
+    <h3>Build small functions that work together</h3>
+    <pre><code>def find_open_roads(road_records):
+    return [road for road in road_records if road["status"] == "Open"]
+
+def count_by_status(road_records):
+    counts = {}
+    for road in road_records:
+        status = road["status"]
+        counts[status] = counts.get(status, 0) + 1
+    return counts
+
+open_roads = find_open_roads(roads["features"])
+status_report = count_by_status(roads["features"])
+print(status_report)</code></pre>
+    <div class="callout tip"><strong>Good function habits:</strong> use a verb or clear action in the name, keep one main purpose, accept needed data as parameters, and return a useful result.</div>
+    <div class="exercise"><h3>Try it: write three GIS helpers</h3><p>Write one function that returns hospitals with emergency service, one that counts roads by status, and one that calculates total road length. Test each function with the sample records.</p></div>
+  </section>
+
+  <section class="chapter" id="session-9">
+    <div class="chapter-title"><span class="session-number">09</span><div><p class="eyebrow">Part 4 - Object-oriented Python</p><h2>OOP foundations: classes and objects</h2><p>A blueprint can create many useful things</p></div></div>
+    <p>Object-oriented programming (OOP) groups related data and actions. A <strong>class</strong> is a blueprint. An <strong>object</strong> is one item made from that blueprint.</p>
+    <pre><code>class Road:
+    def __init__(self, name, length_km, status="Unknown"):
+        self.name = name
+        self.length_km = length_km
+        self.status = status
+
+    def is_open(self):
+        return self.status == "Open"
+
+    def describe(self):
+        return f"{self.name}: {self.length_km} km ({self.status})"
+
+road_1 = Road("Main Road", 12.5, "Open")
+road_2 = Road("Airport Road", 8.2, "Under Maintenance")
+
+print(road_1.describe())
+print(road_1.is_open())</code></pre>
+    <p><code>__init__()</code> runs when an object is created. <code>self</code> refers to the current object. Attributes store information; methods are functions belonging to a class.</p>
+    <h3>Keep a collection of objects</h3>
+    <pre><code>road_records = [
+    Road("Main Road", 12.5, "Open"),
+    Road("Airport Road", 8.2, "Open"),
+    Road("Industrial Road", 5.7, "Under Maintenance")
+]
+
+for road in road_records:
+    if road.is_open():
+        print(road.name, road.length_km)</code></pre>
+    <h3>Class data and object data</h3>
+    <p>An object attribute belongs to one object (for example, one road's name). A class attribute is shared as a class-level setting. Avoid mutable class attributes such as shared lists unless sharing is intended.</p>
+    <pre><code>class MapLayer:
+    category = "GIS layer"       # class attribute
+
+    def __init__(self, name):
+        self.name = name         # object attribute
+
+roads_layer = MapLayer("Roads")
+print(roads_layer.category, roads_layer.name)</code></pre>
+    <div class="exercise"><h3>Try it: make a Movie class</h3><p>Create a class with title, genre, rating, and watched status. Add a method that returns whether the rating is at least 8, and a method to mark the movie as watched.</p></div>
+  </section>
+
+  <section class="chapter" id="session-10">
+    <div class="chapter-title"><span class="session-number">10</span><div><p class="eyebrow">Part 4 - Object-oriented Python</p><h2>OOP relationships and GIS objects</h2><p>Make related objects work together</p></div></div>
+    <h3>Encapsulation</h3>
+    <p>Encapsulation means keeping related data and actions together. Python uses naming conventions to signal intent: a leading underscore (such as <code>_status</code>) means "internal use by convention"; it does not make the value truly private.</p>
+    <h3>Inheritance and method overriding</h3>
+    <p>A child class can reuse and extend a parent class. <code>super()</code> calls behavior from the parent class. A child can override a method to provide its own behavior.</p>
+    <pre><code>class Layer:
+    def __init__(self, name, geometry_type):
+        self.name = name
+        self.geometry_type = geometry_type
+
+    def summary(self):
+        return f"{self.name} ({self.geometry_type})"
+
+class RoadLayer(Layer):
+    def __init__(self, name, road_count):
+        super().__init__(name, "Line")
+        self.road_count = road_count
+
+    def summary(self):
+        return f"{super().summary()} - {self.road_count} roads"
+
+roads_layer = RoadLayer("Roads", 120)
+print(roads_layer.summary())</code></pre>
+    <h3>Polymorphism and composition</h3>
+    <p>Polymorphism means different object types can respond to the same method call in their own way. Composition means one object contains other objects. A GIS project can contain several layer objects.</p>
+    <pre><code>class HospitalLayer(Layer):
+    def __init__(self, name, hospital_count):
+        super().__init__(name, "Point")
+        self.hospital_count = hospital_count
+
+    def summary(self):
+        return f"{super().summary()} - {self.hospital_count} hospitals"
+
+class GISProject:
+    def __init__(self, name, layers):
+        self.name = name
+        self.layers = layers
+
+    def report(self):
+        print("Project:", self.name)
+        for layer in self.layers:
+            print("-", layer.summary())
+
+project = GISProject("City Inventory", [
+    RoadLayer("Roads", 120),
+    HospitalLayer("Hospitals", 8)
+])
+project.report()</code></pre>
+    <div class="callout"><strong>Abstraction:</strong> give users a simple action while hiding details that are not needed for the task. For example, <code>project.report()</code> is easier to use than manually formatting every layer each time.</div>
+    <div class="exercise"><h3>Try it: grow the GIS project</h3><p>Add a <code>LandUseLayer</code> child class. Make it report the number of polygons. Put all three layer objects in one project and print their summaries in a single loop.</p></div>
+  </section>
+
+  <section class="chapter" id="session-11">
+    <div class="chapter-title"><span class="session-number">11</span><div><p class="eyebrow">Part 5 - ArcPy and GIS automation</p><h2>Meet ArcPy</h2><p>Python tools for ArcGIS work</p></div></div>
+    <p><strong>ArcPy</strong> is Esri's Python package for working with ArcGIS. It can run geoprocessing tools, inspect GIS data, and automate many repeatable tasks. It is included with ArcGIS Pro's Python environment; it is not normally installed into a random Python environment with <code>pip</code>.</p>
+    <h3>Where should I write ArcPy?</h3>
+    <ul>
+      <li><strong>ArcGIS Pro Python window:</strong> good for short tests using the current project.</li>
+      <li><strong>Python file:</strong> good for reusable scripts and longer workflows.</li>
+      <li><strong>ArcGIS Pro notebook:</strong> good for mixing explanations, code, and results.</li>
+    </ul>
+    <p>Use the Python environment that matches your ArcGIS Pro installation. The available ArcPy version depends on the ArcGIS Pro release and its selected environment.</p>
+    <pre><code>import arcpy
+
+workspace = r"C:\GIS_Training\Training.gdb"
+arcpy.env.workspace = workspace
+
+print(arcpy.env.workspace)
+print(arcpy.Exists("Roads"))</code></pre>
+    <p>The <code>r</code> before a Windows path makes it a raw string, so backslashes are treated as normal characters.</p>
+    <div class="callout warn"><strong>Paths are data.</strong> Replace the sample path with a real file geodatabase. Check spelling, permissions, and whether the data exists before running a tool.</div>
+    <div class="exercise"><h3>Try it: locate a layer</h3><p>Set your workspace to a training geodatabase. Use <code>arcpy.Exists()</code> to test for a feature class named <code>Roads</code>. Print a clear message for both outcomes.</p></div>
+  </section>
+
+  <section class="chapter" id="session-12">
+    <div class="chapter-title"><span class="session-number">12</span><div><p class="eyebrow">Part 5 - ArcPy and GIS automation</p><h2>Run tools and inspect a workspace</h2><p>Inputs, outputs, parameters, and results</p></div></div>
+    <p>Most ArcPy geoprocessing tools follow a predictable pattern: choose input data, choose output data, set parameters, run the tool, then inspect the result or messages.</p>
+    <pre><code>import arcpy
+
+arcpy.env.workspace = r"C:\GIS_Training\Training.gdb"
+input_roads = "Roads"
+output_buffer = "Roads_Buffer_500m"
+
+if not arcpy.Exists(input_roads):
+    raise FileNotFoundError(f"Input feature class not found: {input_roads}")
+
+result = arcpy.analysis.Buffer(
+    input_roads,
+    output_buffer,
+    "500 Meters"
+)
+print("Buffer created:", result.getOutput(0))</code></pre>
+    <h3>List feature classes and count records</h3>
+    <pre><code>feature_classes = arcpy.ListFeatureClasses() or []
+for feature_class in feature_classes:
+    print(feature_class)
+
+count_result = arcpy.management.GetCount("Roads")
+road_count = int(count_result[0])
+print("Number of roads:", road_count)</code></pre>
+    <p>ArcPy tools return a result object. Its outputs and messages can help you understand what happened. When a tool fails, read the geoprocessing error and the tool messages rather than assuming it succeeded.</p>
+    <h3>Small reliable script structure</h3>
+    <ol>
+      <li>Import ArcPy.</li><li>Set the workspace and environment.</li><li>Define input and output paths.</li><li>Check assumptions.</li><li>Run a tool and report its result.</li>
+    </ol>
+    <div class="callout tip"><strong>Make reruns safe.</strong> Choose clear output names and check whether an output already exists. Overwriting should be a deliberate decision, not a surprise.</div>
+    <div class="exercise"><h3>Try it: inventory a workspace</h3><p>List polygon feature classes in a geodatabase and print their record counts. If the list is empty, print "No polygon feature classes found."</p></div>
+  </section>
+
+  <section class="chapter" id="session-13">
+    <div class="chapter-title"><span class="session-number">13</span><div><p class="eyebrow">Part 5 - ArcPy and GIS automation</p><h2>SearchCursor: read rows</h2><p>A cursor is a controlled path through a table</p></div></div>
+    <p>A cursor lets Python work with rows in a feature class or table. A <code>SearchCursor</code> reads data without changing it. The fields list controls which values each row contains and in what order.</p>
+    <pre><code>import arcpy
+
+roads = r"C:\GIS_Training\Training.gdb\Roads"
+fields = ["OID@", "ROAD_NAME", "STATUS", "LENGTH_KM"]
+
+with arcpy.da.SearchCursor(roads, fields) as cursor:
+    for row in cursor:
+        object_id, name, status, length_km = row
+        print(object_id, name, status, length_km)</code></pre>
+    <h3>Read only rows that match a condition</h3>
+    <pre><code>where_clause = "STATUS = 'Open'"
+
+with arcpy.da.SearchCursor(
+    roads,
+    ["ROAD_NAME", "LENGTH_KM"],
+    where_clause
+) as cursor:
+    for name, length_km in cursor:
+        print(name, length_km)</code></pre>
+    <p>SQL syntax can vary by data source. Use the actual field name and the correct SQL quoting rules. For safer field delimiters, use <code>arcpy.AddFieldDelimiters()</code> when building queries for different data sources.</p>
+    <h3>Useful geometry and row tokens</h3>
+    <table><thead><tr><th>Token</th><th>What it returns</th></tr></thead><tbody>
+      <tr><td><code>OID@</code></td><td>Object ID</td></tr>
+      <tr><td><code>SHAPE@</code></td><td>Geometry object</td></tr>
+      <tr><td><code>SHAPE@XY</code></td><td>Point coordinates for point features</td></tr>
+      <tr><td><code>SHAPE@AREA</code></td><td>Area value in the geometry's units</td></tr>
+      <tr><td><code>SHAPE@LENGTH</code></td><td>Length value in the geometry's units</td></tr>
+    </tbody></table>
+    <div class="callout warn"><strong>Units matter:</strong> geometry area and length depend on the dataset's coordinate system and measurement method. Confirm units before reporting results.</div>
+    <div class="exercise"><h3>Try it: emergency hospitals</h3><p>Use a SearchCursor to read hospital names and the emergency-service field. Print only hospitals that provide emergency service.</p></div>
+  </section>
+
+  <section class="chapter" id="session-14">
+    <div class="chapter-title"><span class="session-number">14</span><div><p class="eyebrow">Part 5 - ArcPy and GIS automation</p><h2>UpdateCursor: read and edit rows</h2><p>Change only the records that should change</p></div></div>
+    <p>An <code>UpdateCursor</code> reads rows and saves edits when you call <code>updateRow()</code>. Use a narrow field list and a clear condition. Always test on a copy or a small selection first.</p>
+    <pre><code>import arcpy
+
+roads = r"C:\GIS_Training\Training.gdb\Roads"
+fields = ["ROAD_NAME", "STATUS"]
+
+with arcpy.da.UpdateCursor(roads, fields) as cursor:
+    for row in cursor:
+        if row[1] == "Needs Review":
+            row[1] = "Reviewed"
+            cursor.updateRow(row)</code></pre>
+    <p>The row is a sequence in the same order as the field list. In this example, <code>row[0]</code> is the name and <code>row[1]</code> is the status. Give the fields clear names and keep the order in mind.</p>
+    <h3>Update one chosen record</h3>
+    <pre><code>where_clause = "OBJECTID = 1"
+with arcpy.da.UpdateCursor(
+    roads,
+    ["STATUS"],
+    where_clause
+) as cursor:
+    for row in cursor:
+        row[0] = "Open"
+        cursor.updateRow(row)</code></pre>
+    <div class="callout warn"><strong>Before editing:</strong> confirm the workspace, feature class, field, selection, and expected number of rows. A cursor can update many records quickly, including records you did not intend to change.</div>
+    <p>For multi-step edits that need an edit session, use <code>arcpy.da.Editor</code> with the correct workspace and edit-operation pattern for the data source. Enterprise geodatabases and versioned data may require specific editing workflows.</p>
+    <div class="exercise"><h3>Try it: normalize a status field</h3><p>On a copied training feature class, change a status of <code>"open"</code> to <code>"Open"</code>. Count how many rows changed and report the count. Do not change any other status.</p></div>
+  </section>
+
+  <section class="chapter" id="session-15">
+    <div class="chapter-title"><span class="session-number">15</span><div><p class="eyebrow">Part 5 - ArcPy and GIS automation</p><h2>InsertCursor: add rows and geometry</h2><p>Prepare values in field order, then insert once</p></div></div>
+    <p>An <code>InsertCursor</code> creates new table rows or features. The field list defines the order of values passed to <code>insertRow()</code>. Use <code>with</code> so the cursor is closed cleanly.</p>
+    <pre><code>import arcpy
+
+table = r"C:\GIS_Training\Training.gdb\Road_Inspections"
+fields = ["ROAD_NAME", "STATUS", "SPEED_LIMIT"]
+new_row = ["Canal Road", "Open", 60]
+
+with arcpy.da.InsertCursor(table, fields) as cursor:
+    new_object_id = cursor.insertRow(new_row)
+
+print("Inserted row:", new_object_id)</code></pre>
+    <h3>Create a point feature</h3>
+    <pre><code>points = r"C:\GIS_Training\Training.gdb\Inspection_Points"
+spatial_reference = arcpy.Describe(points).spatialReference
+point_geometry = arcpy.PointGeometry(
+    arcpy.Point(31.20, 30.10),
+    spatial_reference
+)
+
+with arcpy.da.InsertCursor(
+    points,
+    ["SHAPE@", "SITE_NAME"]
+) as cursor:
+    cursor.insertRow([point_geometry, "Central Gate"])</code></pre>
+    <p>The coordinate values above are only an example. Use the correct X/Y order and a spatial reference that matches the actual coordinate values. For a line, create an <code>arcpy.Polyline</code> from an <code>arcpy.Array</code> of points.</p>
+    <div class="callout tip"><strong>Insert checklist:</strong> confirm the target schema, required fields, valid values, geometry type, coordinate system, and any domain or subtype rules before inserting.</div>
+    <div class="exercise"><h3>Try it: add an inspection record</h3><p>Add one record to a practice inspection table. Then use a SearchCursor to confirm its name, status, and speed value.</p></div>
+  </section>
+
+  <section class="chapter" id="session-16">
+    <div class="chapter-title"><span class="session-number">16</span><div><p class="eyebrow">Part 6 - Complete GIS workflows</p><h2>Plan a GIS automation project</h2><p>Workspace, layers, validation, and outputs</p></div></div>
+    <p>A reliable GIS script starts with a clear project layout and a sequence of checks. A file geodatabase can contain feature datasets, feature classes, tables, and topology. A feature dataset groups feature classes that share a spatial reference.</p>
+    <h3>A safe project plan</h3>
+    <ol>
+      <li>Choose the source data and make a backup or test copy.</li>
+      <li>Confirm coordinate systems, geometry types, fields, and expected record counts.</li>
+      <li>Set the workspace and environment in the script.</li>
+      <li>Run one tool at a time and inspect its output.</li>
+      <li>Validate topology and attribute rules where the project requires them.</li>
+      <li>Export reports and record what the script did.</li>
+    </ol>
+    <h3>Create a small geodatabase structure</h3>
+    <pre><code>import arcpy
+from pathlib import Path
+
+folder = r"C:\GIS_Training"
+gdb_name = "CityProject.gdb"
+gdb = str(Path(folder) / gdb_name)
+
+if not arcpy.Exists(gdb):
+    arcpy.management.CreateFileGDB(folder, gdb_name)
+
+spatial_reference = arcpy.SpatialReference(32636)
+feature_dataset = str(Path(gdb) / "Utilities")
+if not arcpy.Exists(feature_dataset):
+    arcpy.management.CreateFeatureDataset(
+        gdb, "Utilities", spatial_reference
+    )
+
+roads = str(Path(feature_dataset) / "Roads")
+if not arcpy.Exists(roads):
+    arcpy.management.CreateFeatureclass(
+        feature_dataset, "Roads", "POLYLINE",
+        spatial_reference=spatial_reference
+    )</code></pre>
+    <p>Use a spatial reference that matches your project. The WKID above is only an example. A feature dataset requires its feature classes to use the same spatial reference.</p>
+    <h3>List layers in the open ArcGIS Pro project</h3>
+    <pre><code>project = arcpy.mp.ArcGISProject("CURRENT")
+for map_item in project.listMaps():
+    print("Map:", map_item.name)
+    for layer in map_item.listLayers():
+        print("  Layer:", layer.name)</code></pre>
+    <p><code>"CURRENT"</code> works when the code runs inside ArcGIS Pro. For a standalone script, use the path to an <code>.aprx</code> project file instead.</p>
+    <h3>Example: clip a raster using a polygon boundary</h3>
+    <pre><code>import arcpy
+
+input_raster = r"C:\GIS_Training\Source\elevation.tif"
+clip_polygon = r"C:\GIS_Training\Training.gdb\Study_Area"
+output_raster = r"C:\GIS_Training\Output\elevation_clip.tif"
+
+if not arcpy.Exists(input_raster):
+    raise FileNotFoundError(input_raster)
+if not arcpy.Exists(clip_polygon):
+    raise FileNotFoundError(clip_polygon)
+
+arcpy.management.Clip(
+    input_raster,
+    "#",
+    output_raster,
+    clip_polygon,
+    "#",
+    "ClippingGeometry"
+)</code></pre>
+    <h3>Example: append compatible features</h3>
+    <pre><code>source_table = r"C:\GIS_Training\Source\roads.xlsx\Roads$"
+target_roads = r"C:\GIS_Training\Training.gdb\Roads"
+
+arcpy.management.Append(
+    inputs=source_table,
+    target=target_roads,
+    schema_type="NO_TEST"
+)</code></pre>
+    <p>Use <code>NO_TEST</code> only when the field schemas are compatible and you understand how fields will map. Otherwise, review the tool's field mapping options before running.</p>
+    <h3>Topology: define rules, then validate</h3>
+    <p>Topology is a set of spatial rules. Examples include "must not overlap" and "must not have gaps." Create topology inside a feature dataset, add the participating feature classes and rules, then validate it. Tool availability and editing requirements depend on the ArcGIS Pro license and data source.</p>
+    <pre><code>topology = str(Path(feature_dataset) / "Utilities_Topology")
+if not arcpy.Exists(topology):
+    arcpy.management.CreateTopology(
+        feature_dataset, "Utilities_Topology"
+    )
+    arcpy.management.AddFeatureClassToTopology(
+        topology, roads, 1, 1
+    )
+    arcpy.management.AddRuleToTopology(
+        topology, "Must Not Overlap (Line)", roads
+    )
+    arcpy.management.ValidateTopology(topology)</code></pre>
+    <div class="callout play"><strong>Choose rules with care.</strong> A rule that is correct for one network may be wrong for another. Review topology errors with the GIS team and confirm whether each error is a data issue or an accepted exception.</div>
+    <div class="exercise"><h3>Try it: draw the workflow first</h3><p>For a roads update, write down the input, checks, transformations, output, and validation steps before writing Python. Mark which steps change data and which only read it.</p></div>
+  </section>
+
+  <section class="chapter" id="session-17">
+    <div class="chapter-title"><span class="session-number">17</span><div><p class="eyebrow">Part 6 - Complete GIS workflows</p><h2>Read, check, and export a layer</h2><p>A small end-to-end ArcPy pattern</p></div></div>
+    <p>This example reads field names, checks a condition, and exports selected attributes as a CSV file. CSV opens in spreadsheet applications and keeps the workflow dependency-free. If you need an Excel workbook, ArcGIS Pro also provides the Table To Excel conversion tool.</p>
+    <h3>Inspect fields and select a record range</h3>
+    <pre><code>feature_class = r"C:\GIS_Training\Training.gdb\Canals"
+fields = [
+    field.name for field in arcpy.ListFields(feature_class)
+    if field.type != "Geometry"
+]
+print("Attribute fields:", fields)
+
+object_id_field = arcpy.Describe(feature_class).OIDFieldName
+safe_oid_field = arcpy.AddFieldDelimiters(
+    feature_class, object_id_field
+)
+where_clause = f"{safe_oid_field} BETWEEN 1 AND 10"
+
+with arcpy.da.SearchCursor(
+    feature_class, fields, where_clause
+) as cursor:
+    for row in cursor:
+        print(row)</code></pre>
+    <p>For a filter on a numeric area field, build the SQL with the actual field name and the data source's SQL rules. Check for null values before comparing or calculating.</p>
+    <pre><code>import arcpy
+import csv
+from pathlib import Path
+
+feature_class = r"C:\GIS_Training\Training.gdb\Parcels"
+output_csv = Path(r"C:\GIS_Training\Output\large_parcels.csv")
+area_field = "AREA_FEDAN"
+name_field = "PARCEL_NAME"
+threshold = 80
+
+if not arcpy.Exists(feature_class):
+    raise FileNotFoundError(f"Layer not found: {feature_class}")
+
+available_fields = {field.name for field in arcpy.ListFields(feature_class)}
+for required in (area_field, name_field):
+    if required not in available_fields:
+        raise ValueError(f"Required field is missing: {required}")
+
+output_csv.parent.mkdir(parents=True, exist_ok=True)
+rows_written = 0
+with output_csv.open("w", newline="", encoding="utf-8-sig") as file:
+    writer = csv.writer(file)
+    writer.writerow([name_field, area_field])
+    with arcpy.da.SearchCursor(
+        feature_class,
+        [name_field, area_field]
+    ) as cursor:
+        for parcel_name, area in cursor:
+            if area is not None and area > threshold:
+                writer.writerow([parcel_name, area])
+                rows_written += 1
+
+print(f"Exported {rows_written} records to {output_csv}")</code></pre>
+    <h3>Export a table to Excel with ArcPy</h3>
+    <pre><code>table = r"C:\GIS_Training\Training.gdb\Roads"
+excel_file = r"C:\GIS_Training\Output\roads.xlsx"
+arcpy.conversion.TableToExcel(table, excel_file)</code></pre>
+    <h3>Export one workbook per feature class</h3>
+    <pre><code>from pathlib import Path
+
+output_folder = Path(r"C:\GIS_Training\Output\Tables")
+output_folder.mkdir(parents=True, exist_ok=True)
+
+arcpy.env.workspace = r"C:\GIS_Training\Training.gdb"
+for feature_class in arcpy.ListFeatureClasses() or []:
+    output_file = output_folder / f"{feature_class}.xlsx"
+    arcpy.conversion.TableToExcel(feature_class, str(output_file))
+    print("Exported:", output_file)</code></pre>
+    <p>For analysis with a pandas DataFrame, first confirm pandas and an Excel writer engine are available in the ArcGIS Pro Python environment. For large tables, avoid loading every row into memory at once.</p>
+    <p>For several layers, loop through a list of input datasets and create a different output name for each one. Check output paths, field names, null values, and file permissions. Always open the exported file and compare sample rows with the source.</p>
+    <div class="exercise"><h3>Final challenge: the parcel inspection report</h3>
+      <ol>
+        <li>Check that the parcel feature class exists.</li>
+        <li>Read its field names and confirm the area and identifier fields.</li>
+        <li>Count all parcels and count parcels over a threshold.</li>
+        <li>Export the identifier and area values for matching parcels.</li>
+        <li>Print a summary with the count and output path.</li>
+      </ol>
+      <p>Make the threshold a variable. Test with a copied dataset. What should happen if the area value is <code>None</code>?</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="reference">
+    <p class="eyebrow">Keep this page nearby</p>
+    <h2>Quick reference</h2>
+    <table><thead><tr><th>Need to...</th><th>Use</th></tr></thead><tbody>
+      <tr><td>Show a value</td><td><code>print(value)</code></td></tr>
+      <tr><td>Store one value</td><td><code>name = value</code></td></tr>
+      <tr><td>Store an ordered, editable sequence</td><td><code>list</code></td></tr>
+      <tr><td>Store fixed values</td><td><code>tuple</code></td></tr>
+      <tr><td>Keep unique values</td><td><code>set</code></td></tr>
+      <tr><td>Connect names to values</td><td><code>dict</code></td></tr>
+      <tr><td>Repeat for each item</td><td><code>for item in items:</code></td></tr>
+      <tr><td>Choose a path</td><td><code>if / elif / else</code></td></tr>
+      <tr><td>Reuse a task</td><td><code>def function_name(...):</code></td></tr>
+      <tr><td>Read ArcGIS rows</td><td><code>arcpy.da.SearchCursor</code></td></tr>
+      <tr><td>Edit ArcGIS rows</td><td><code>arcpy.da.UpdateCursor</code></td></tr>
+      <tr><td>Add ArcGIS rows</td><td><code>arcpy.da.InsertCursor</code></td></tr>
+    </tbody></table>
+    <h3>Debugging checklist</h3>
+    <ol>
+      <li>Read the full error message and identify the line that failed.</li>
+      <li>Check spelling, quotation marks, parentheses, commas, and indentation.</li>
+      <li>Print or inspect the value and its type: <code>print(value, type(value))</code>.</li>
+      <li>Check paths, layer names, field names, permissions, and coordinate systems.</li>
+      <li>Reduce the script to the smallest example that shows the problem.</li>
+      <li>For ArcPy, inspect geoprocessing messages and confirm the input exists.</li>
+    </ol>
+    <h3>Continue learning</h3>
+    <ul class="sources">
+      <li><a href="https://docs.python.org/3/tutorial/">The Python Tutorial</a> - official Python language guide.</li>
+      <li><a href="https://docs.python.org/3/library/stdtypes.html">Python Built-in Types</a> - lists, tuples, sets, and dictionaries.</li>
+      <li><a href="https://pro.arcgis.com/en/pro-app/latest/arcpy/main/arcgis-pro-arcpy-reference.htm">ArcGIS Pro ArcPy Reference</a> - ArcPy modules and tools.</li>
+      <li><a href="https://pro.arcgis.com/en/pro-app/latest/arcpy/data-access/searchcursor-class.htm">SearchCursor</a>, <a href="https://pro.arcgis.com/en/pro-app/latest/arcpy/data-access/updatecursor-class.htm">UpdateCursor</a>, and <a href="https://pro.arcgis.com/en/pro-app/latest/arcpy/data-access/insertcursor-class.htm">InsertCursor</a> - official data-access documentation.</li>
+    </ul>
+    <div class="callout tip"><strong>Your next step:</strong> choose one repetitive GIS task, describe it in plain language, break it into small steps, and automate one step at a time. Save a copy of your data before testing edits.</div>
+    <div class="end-card">
+      <h2>You are not at zero anymore.</h2>
+      <p>You can now read Python, organize GIS data, write reusable functions, model objects, and begin automating ArcGIS workflows. Keep building.</p>
+    </div>
+  </section>
+
+  <div class="page-footer"><span>What You Should Know About Python - from zero to the Hero</span><span>by/ Muhammad Amjad Karara</span></div>
+</main>
+</body>
+</html>
